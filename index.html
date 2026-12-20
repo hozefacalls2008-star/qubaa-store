@@ -1,969 +1,691 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>متجر مسجد قباء</title>
-    <!-- إعدادات تحويل الموقع إلى تطبيق موبايل (PWA / Add to Home Screen) -->
-    <meta name="theme-color" content="#C59B27">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="متجر قباء">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C59B27'/%3E%3Ctext x='50' y='67' font-size='56' text-anchor='middle'%3E%F0%9F%95%8C%3C/text%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C59B27'/%3E%3Ctext x='50' y='67' font-size='56' text-anchor='middle'%3E%F0%9F%95%8C%3C/text%3E%3C/svg%3E">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        gold: {
-                            50: '#FCF9F0',
-                            100: '#F7EED3',
-                            200: '#EEDCA3',
-                            300: '#E2C56D',
-                            400: '#D4AF37',
-                            500: '#C59B27',
-                            600: '#A67F1B',
-                            700: '#856416',
-                            800: '#654C14',
-                            900: '#47360F'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Tajawal', 'Cairo', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, #FFFFFF 0%, #FCF9F0 45%, #F7EED3 100%);
-            min-height: 100vh;
-        }
-        .gold-gradient {
-            background: linear-gradient(135deg, #D4AF37 0%, #C59B27 50%, #A67F1B 100%);
-        }
-        .gold-gradient-soft {
-            background: linear-gradient(135deg, #FCF9F0 0%, #F7EED3 100%);
-        }
-        .fade-in {
-            animation: fadeIn 0.25s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر مسجد قباء</title>
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --bg-soft: #fffdf7;
+      --gold: #c59b27;
+      --gold-dark: #9c7612;
+      --gold-light: #f6ebd0;
+      --text-main: #1f1b10;
+      --text-muted: #6b624b;
+      --border: #ead9a8;
+      --danger: #b91c1c;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid var(--gold);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(197, 155, 39, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--gold-dark);
+    }
+
+    .sync-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(197, 155, 39, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .mosque-btn {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .mosque-btn:active {
+      transform: scale(0.95);
+      background: #eed9a2;
+    }
+
+    h1, h2, h3 {
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      text-align: right;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.15);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    button:disabled {
+      background: #e5e7eb !important;
+      color: #9ca3af !important;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .btn-success {
+      background: #dcfce7;
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+.product-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-tag {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .points-badge {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: right;
+    }
+
+    th {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+    }
+
+    .point-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .point-controls button {
+      padding: 5px 9px;
+      font-size: 0.82rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--text-main);
+      color: #ffffff;
+      border-right: 4px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      z-index: 99;
+      display: none;
+      max-width: 340px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+  </style>
+
+  <!-- Firebase Compat SDK للمزامنة السحابية الفورية -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
-<body class="text-gray-800 flex flex-col">
+<body>
 
-    <!-- إشعارات منبثقة (Toast) بدل alert -->
-    <div id="toastContainer" class="fixed top-4 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <header>
+    <div class="brand">
+      <span>🕌</span>
+      <span>متجر مسجد قباء</span>
+      <span id="syncStatus" class="sync-pill">جاري الاتصال...</span>
+    </div>
+    <div id="headerActions" class="hidden" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span id="currentUserBadge" class="points-badge"></span>
+      <button class="btn-outline" onclick="logout()">تسجيل الخروج</button>
+    </div>
+  </header>
 
-    <!-- ================================================= -->
-    <!-- شاشة تسجيل الدخول (واجهة طالب فقط + دخول مشرف مخفي) -->
-    <!-- ================================================= -->
-    <section id="loginScreen" class="flex-1 flex items-center justify-center p-4 sm:p-6 fade-in">
-        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl shadow-gold-400/15 border border-gold-200 overflow-hidden">
-            <!-- الهيدر الذهبي -->
-            <div class="gold-gradient px-6 py-8 text-center text-white relative">
-                <!-- أيقونة مسجد قباء: 5 ضغطات متتالية تفتح نافذة دخول المشرف المخفية -->
-                <button type="button" id="mosqueLogoBtn" onclick="handleLogoTap()" aria-label="شعار مسجد قباء"
-                    class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/40 flex items-center justify-center text-5xl shadow-inner cursor-pointer select-none active:scale-95 transition">
-                    🕌
-                </button>
-                <h1 class="text-2xl sm:text-3xl font-black tracking-tight">متجر مسجد قباء</h1>
-                <p class="text-gold-50 text-sm mt-1 font-medium">نظام نقاط حلقة التحفيظ ومتجر المكافآت</p>
-            </div>
+  <div class="container">
+    <!-- واجهة تسجيل الدخول للطلاب + دخول المشرف المخفي -->
+    <section id="loginSection" class="card login-box">
+      <div class="mosque-btn" id="mosqueIcon" title="أيقونة المسجد">🕌</div>
+      <h1 id="loginTitle">متجر مسجد قباء</h1>
+      <p id="loginSubtitle" class="muted" style="margin-bottom:18px;">
+        سجل دخولك بحساب الطالب لاستعراض النقاط وشراء المنتجات
+      </p>
 
-            <!-- نموذج دخول الطالب -->
-            <form onsubmit="handleStudentLogin(event)" class="p-6 space-y-4">
-                <div>
-                    <label for="loginUsername" class="block text-xs font-bold text-gray-600 mb-1.5">اسم المستخدم</label>
-                    <input type="text" id="loginUsername" placeholder="مثال: ahmad" required autocomplete="username"
-                        class="w-full px-4 py-3 rounded-xl border border-gold-300 bg-gold-50/50 text-gray-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-gold-400">
-                </div>
-                <div>
-                    <label for="loginPassword" class="block text-xs font-bold text-gray-600 mb-1.5">كلمة المرور</label>
-                    <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required autocomplete="current-password"
-                        class="w-full px-4 py-3 rounded-xl border border-gold-300 bg-gold-50/50 text-gray-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-gold-400">
-                </div>
-                <button type="submit"
-                    class="w-full py-3.5 rounded-xl gold-gradient text-white font-extrabold text-sm shadow-lg shadow-gold-400/25 hover:opacity-95 active:scale-[0.99] transition">
-                    دخول
-                </button>
-                <div class="pt-3 border-t border-gold-100 text-center">
-                    <p class="text-xs text-gray-500">
-                        بيانات تجريبية للطالب:
-                        <span class="font-mono font-bold text-gold-700 bg-gold-50 px-2 py-0.5 rounded-md border border-gold-200">ahmad / 1234</span>
-                    </p>
-                </div>
-            </form>
-        </div>
+      <form id="loginForm">
+        <label for="usernameInput">اسم المستخدم</label>
+        <input type="text" id="usernameInput" required placeholder="أدخل اسم المستخدم" />
+
+        <label for="passwordInput">كلمة المرور</label>
+        <input type="password" id="passwordInput" required placeholder="أدخل كلمة المرور" />
+
+        <button type="submit" class="btn-gold" style="width:100%;">دخول</button>
+      </form>
+
+      <button id="backToStudentBtn" class="btn-outline hidden" style="width:100%; margin-top:10px;" onclick="toggleAdminLogin(false)">
+        العودة لدخول الطلاب
+      </button>
     </section>
 
-    <!-- ================================================= -->
-    <!-- نافذة تسجيل دخول المشرف المخفية (5 ضغطات على المسجد) -->
-    <!-- ================================================= -->
-    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl border border-gold-300 max-w-sm w-full overflow-hidden fade-in">
-            <div class="gold-gradient px-5 py-4 text-white flex items-center justify-between">
-                <h3 class="text-lg font-extrabold flex items-center gap-2">🔐 دخول المشرف</h3>
-                <button type="button" onclick="closeModal('adminLoginModal')" class="text-white/80 hover:text-white text-2xl font-bold leading-none">×</button>
-            </div>
-            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
-                <div>
-                    <label for="adminUsernameInput" class="block text-xs font-bold text-gray-600 mb-1.5">اسم مستخدم المشرف</label>
-                    <input type="text" id="adminUsernameInput" placeholder="admin" required autocomplete="off"
-                        class="w-full px-4 py-3 rounded-xl border border-gold-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-gold-400">
-                </div>
-                <div>
-                    <label for="adminPasswordInput" class="block text-xs font-bold text-gray-600 mb-1.5">كلمة مرور المشرف</label>
-                    <input type="password" id="adminPasswordInput" placeholder="••••••••" required autocomplete="off"
-                        class="w-full px-4 py-3 rounded-xl border border-gold-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-gold-400">
-                </div>
-                <div class="flex gap-2 pt-1">
-                    <button type="button" onclick="closeModal('adminLoginModal')"
-                        class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-700 font-bold text-sm hover:bg-gray-200 transition">
-                        إلغاء
-                    </button>
-                    <button type="submit"
-                        class="flex-1 py-2.5 rounded-xl gold-gradient text-white font-extrabold text-sm shadow-sm hover:opacity-95 transition">
-                        دخول
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================================================= -->
     <!-- واجهة الطالب -->
-    <!-- ================================================= -->
-    <div id="studentApp" class="hidden flex-1 flex flex-col fade-in">
-        <!-- الهيدر العلوي -->
-        <header class="bg-white/90 backdrop-blur-md border-b border-gold-200 sticky top-0 z-30 shadow-sm">
-            <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl gold-gradient text-white flex items-center justify-center text-xl shadow-sm">🕌</div>
-                    <div>
-                        <h1 class="font-extrabold text-gold-800 text-base sm:text-lg leading-tight">متجر مسجد قباء</h1>
-                        <div class="flex items-center gap-2 text-xs text-gray-500">
-                            <span id="stuHeaderName" class="font-bold text-gray-800">--</span>
-                            <span id="stuHeaderUsername" class="font-mono font-bold bg-gold-100 text-gold-800 px-2 py-0.5 rounded-md">--</span>
-                        </div>
-                    </div>
-                </div>
-                <button onclick="logout()" class="px-3.5 py-2 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-800 border border-gold-200 font-bold text-xs sm:text-sm transition">
-                    تسجيل الخروج
-                </button>
-            </div>
-        </header>
-
-        <main class="max-w-5xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
-            <!-- بطاقة الرصيد الذهبية -->
-            <div class="gold-gradient rounded-3xl p-6 text-white shadow-xl shadow-gold-400/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <p class="text-gold-100 text-xs font-bold">مرحباً بك يا</p>
-                    <h2 id="stuCardName" class="text-2xl font-black mt-0.5">--</h2>
-                </div>
-                <div class="bg-white/15 backdrop-blur-sm border border-white/30 rounded-2xl px-6 py-3 text-center">
-                    <p class="text-gold-50 text-xs font-bold">رصيدك الحالي</p>
-                    <p class="text-3xl font-black leading-tight"><span id="stuCardPoints">0</span> <span class="text-sm font-bold">نقطة</span></p>
-                </div>
-            </div>
-
-            <!-- تبويبات الطالب -->
-            <div class="flex gap-2">
-                <button id="tabStuStore" onclick="switchStudentTab('store')" class="px-5 py-2.5 rounded-xl gold-gradient text-white font-bold text-sm shadow-sm transition">
-                    🛍️ المتجر
-                </button>
-                <button id="tabStuOrders" onclick="switchStudentTab('orders')" class="px-5 py-2.5 rounded-xl bg-white text-gray-600 border border-gold-200 font-bold text-sm transition">
-                    📦 طلباتي
-                </button>
-            </div>
-
-            <!-- قسم المتجر -->
-            <div id="studentStoreTab" class="space-y-4">
-                <div id="studentProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-            </div>
-
-            <!-- قسم طلبات الطالب -->
-            <div id="studentOrdersTab" class="hidden space-y-3">
-                <div id="studentOrdersList" class="space-y-3"></div>
-            </div>
-        </main>
-    </div>
-
-    <!-- ================================================= -->
-    <!-- لوحة المشرف (الأستاذ) -->
-    <!-- ================================================= -->
-    <div id="adminApp" class="hidden flex-1 flex flex-col fade-in">
-        <!-- الهيدر العلوي للمشرف -->
-        <header class="bg-white/90 backdrop-blur-md border-b border-gold-200 sticky top-0 z-30 shadow-sm">
-            <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl gold-gradient text-white flex items-center justify-center text-xl shadow-sm">🕌</div>
-                    <div>
-                        <h1 class="font-extrabold text-gold-800 text-base sm:text-lg leading-tight">لوحة المشرف — متجر مسجد قباء</h1>
-                        <p class="text-xs text-gray-500">إدارة الطلبات، توزيع الراتب، والمنتجات</p>
-                    </div>
-                </div>
-                <button onclick="logout()" class="px-3.5 py-2 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-800 border border-gold-200 font-bold text-xs sm:text-sm transition">
-                    تسجيل الخروج
-                </button>
-            </div>
-        </header>
-
-        <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
-            <!-- تبويبات المشرف -->
-            <div class="flex flex-wrap gap-2">
-                <button id="btnAdminOrders" onclick="switchAdminTab('orders')" class="px-5 py-2.5 rounded-xl gold-gradient text-white font-bold text-sm shadow-sm transition">
-                    🔔 الطلبات الواردة (<span id="pendingCountBadge">0</span>)
-                </button>
-                <button id="btnAdminStudents" onclick="switchAdminTab('students')" class="px-5 py-2.5 rounded-xl bg-white text-gray-700 border border-gold-200 font-bold text-sm transition">
-                    👥 الطلاب وتوزيع النقاط
-                </button>
-                <button id="btnAdminProducts" onclick="switchAdminTab('products')" class="px-5 py-2.5 rounded-xl bg-white text-gray-700 border border-gold-200 font-bold text-sm transition">
-                    🎁 المنتجات
-                </button>
-            </div>
-
-            <!-- تبويب الطلبات الواردة -->
-            <section id="adminTabOrders" class="space-y-4">
-                <div id="adminPendingOrders" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-            </section>
-
-            <!-- تبويب الطلاب وتوزيع النقاط -->
-            <section id="adminTabStudents" class="hidden space-y-6">
-                <!-- بطاقة توزيع الراتب كل أسبوعين -->
-                <div class="gold-gradient rounded-2xl p-5 sm:p-6 text-white shadow-md border border-gold-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-xl font-extrabold flex items-center gap-2">💸 توزيع الراتب (كل أسبوعين)</h2>
-                        <p class="text-gold-50 text-xs sm:text-sm mt-1">أضف مبلغ النقاط مع سبب التوزيع ليتم إضافته فوراً إلى رصيد جميع الطلاب دفعة واحدة.</p>
-                    </div>
-                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white/15 p-2 rounded-2xl border border-white/25">
-                        <input type="text" id="salaryReasonInput" placeholder="سبب التوزيع (مثال: تسميع الأسبوع)"
-                            class="flex-1 min-w-[160px] px-3 py-2.5 rounded-xl bg-white text-gold-900 font-bold text-xs sm:text-sm focus:outline-none">
-                        <input type="number" id="salaryAmountInput" min="1" value="50"
-                            class="w-20 px-3 py-2.5 rounded-xl bg-white text-gold-900 font-extrabold text-center text-sm focus:outline-none">
-                        <button onclick="distributeBiweeklySalary()" id="btnDistributeSalary"
-                            class="px-4 py-2.5 rounded-xl bg-white text-gold-800 hover:bg-gold-50 font-extrabold text-sm shadow transition whitespace-nowrap">
-                            توزيع للجميع (20)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- إضافة طالب جديد -->
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gold-200 shadow-sm">
-                    <h3 class="text-base font-extrabold text-gold-800 mb-3">إضافة طالب جديد</h3>
-                    <form onsubmit="handleAddStudent(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                        <div class="sm:col-span-4">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">اسم الطالب الكامل</label>
-                            <input type="text" id="newStudentName" placeholder="الاسم الكامل" required
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-gold-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400">
-                        </div>
-                        <div class="sm:col-span-3">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">اسم المستخدم (إنجليزي)</label>
-                            <input type="text" id="newStudentUsername" placeholder="مثال: saleh" required
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-gold-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-gold-400">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">كلمة المرور</label>
-                            <input type="text" id="newStudentPassword" placeholder="1234" value="1234" required
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-gold-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-gold-400">
-                        </div>
-                        <div class="sm:col-span-1">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">النقاط</label>
-                            <input type="number" id="newStudentPoints" min="0" value="0" required
-                                class="w-full px-2.5 py-2.5 rounded-xl border border-gold-300 text-sm text-center focus:outline-none focus:ring-2 focus:ring-gold-400">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <button type="submit" class="w-full py-2.5 rounded-xl gold-gradient text-white font-bold text-sm shadow-sm hover:opacity-95 transition">
-                                + إضافة طالب
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- جدول الطلاب -->
-                <div class="bg-white rounded-2xl border border-gold-200 shadow-sm overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-right border-collapse">
-                            <thead class="bg-gold-50 border-b border-gold-200 text-gold-900 text-xs sm:text-sm">
-                                <tr>
-                                    <th class="py-3.5 px-4 font-bold">اسم المستخدم</th>
-                                    <th class="py-3.5 px-4 font-bold">كلمة المرور</th>
-                                    <th class="py-3.5 px-4 font-bold">اسم الطالب</th>
-                                    <th class="py-3.5 px-4 font-bold">الرصيد</th>
-                                    <th class="py-3.5 px-4 font-bold text-left">إجراءات سريعة</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminStudentsBody" class="divide-y divide-gold-100 text-sm"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- تبويب المنتجات -->
-            <section id="adminTabProducts" class="hidden space-y-6">
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gold-200 shadow-sm">
-                    <h3 class="text-base font-extrabold text-gold-800 mb-3">إضافة منتج جديد</h3>
-                    <form onsubmit="handleAddProduct(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">رمز / إيموجي</label>
-                            <input type="text" id="newProdEmoji" value="🎁" required
-                                class="w-full px-3 py-2.5 rounded-xl border border-gold-300 text-center text-lg focus:outline-none focus:ring-2 focus:ring-gold-400">
-                        </div>
-                        <div class="sm:col-span-4">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">اسم المنتج</label>
-                            <input type="text" id="newProdName" placeholder="مثال: مصحف فاخر" required
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-gold-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">السعر (نقطة)</label>
-                            <input type="number" id="newProdPrice" min="1" value="50" required
-                                class="w-full px-3 py-2.5 rounded-xl border border-gold-300 text-sm text-center focus:outline-none focus:ring-2 focus:ring-gold-400">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-gray-600 mb-1">الكمية</label>
-                            <input type="number" id="newProdStock" min="0" value="10" required
-                                class="w-full px-3 py-2.5 rounded-xl border border-gold-300 text-sm text-center focus:outline-none focus:ring-2 focus:ring-gold-400">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <button type="submit" class="w-full py-2.5 rounded-xl gold-gradient text-white font-bold text-sm shadow-sm hover:opacity-95 transition">
-                                + إضافة منتج
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <div id="adminProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-            </section>
-        </main>
-    </div>
-
-    <!-- نافذة تعديل رصيد وكلمة مرور طالب -->
-    <div id="editStudentModal" class="hidden fixed inset-0 z-50 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl border border-gold-200 max-w-sm w-full p-6 space-y-4 fade-in">
-            <h3 class="text-lg font-extrabold text-gold-800">تعديل بيانات الطالب</h3>
-            <input type="hidden" id="editStuId">
-            <p id="editStuLabel" class="text-sm font-bold text-gray-700"></p>
-            <div>
-                <label class="block text-xs font-bold text-gray-600 mb-1">الرصيد (نقطة)</label>
-                <input type="number" id="editStuPoints" min="0"
-                    class="w-full px-4 py-2.5 rounded-xl border border-gold-300 text-center text-xl font-extrabold text-gold-800 focus:outline-none focus:ring-2 focus:ring-gold-400">
-            </div>
-            <div>
-                <label class="block text-xs font-bold text-gray-600 mb-1">كلمة المرور</label>
-                <input type="text" id="editStuPassword"
-                    class="w-full px-4 py-2.5 rounded-xl border border-gold-300 font-mono text-sm font-bold focus:outline-none focus:ring-2 focus:ring-gold-400">
-            </div>
-            <div class="flex justify-end gap-2">
-                <button onclick="closeModal('editStudentModal')" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-bold">إلغاء</button>
-                <button onclick="saveStudentBalance()" class="px-5 py-2 rounded-xl gold-gradient text-white text-sm font-bold">حفظ</button>
-            </div>
+    <section id="studentSection" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 style="margin-bottom:4px;">أهلاً بك، <span id="studentNameDisplay"></span></h2>
+          <p class="muted">رصيدك الحالي متاح للشراء حسب تسعيرة كل منتج</p>
         </div>
-    </div>
+        <div class="points-badge" style="font-size:1.1rem;">
+          رصيدك: <span id="studentPointsDisplay">0</span> نقطة
+        </div>
+      </div>
+<div class="card">
+        <h2>المنتجات المتاحة</h2>
+        <div id="studentProductsGrid" class="grid"></div>
+      </div>
 
-    <script>
-        const ADMIN_USERNAME = 'admin';
-        const ADMIN_PASSWORD = 'admin123';
+      <div class="card">
+        <h2>طلباتي</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>السعر</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="studentOrdersBody"></tbody>
+        </table>
+      </div>
+    </section>
 
-        let logoTapCount = 0;
-        let logoTapTimer = null;
+    <!-- لوحة المشرف الكاملة -->
+    <section id="adminSection" class="hidden">
+      <div class="card">
+        <h2>لوحة إدارة المشرف - متجر مسجد قباء</h2>
+        <p class="muted">إدارة كاملة للطلاب، النقاط، المنتجات، وطلبات الشراء</p>
+        <div class="tabs" style="margin-top:14px;">
+          <button class="btn-gold" onclick="switchAdminTab('studentsTab')">الطلاب والنقاط</button>
+          <button class="btn-outline" onclick="switchAdminTab('productsTab')">المنتجات</button>
+          <button class="btn-outline" onclick="switchAdminTab('ordersTab')">طلبات الشراء (<span id="pendingOrdersCount">0</span>)</button>
+          <button class="btn-outline" onclick="switchAdminTab('adminsTab')">حسابات المشرفين</button>
+        </div>
+      </div>
 
-        const DEFAULT_DATA = {
-            students: [
-                { id: 'u1', username: 'ahmad', password: '1234', name: 'أحمد محمد العلي', points: 135 },
-                { id: 'u2', username: 'omar', password: '1234', name: 'عمر خالد الحسن', points: 45 },
-                { id: 'u3', username: 'yusuf', password: '1234', name: 'يوسف إبراهيم السالم', points: 95 },
-                { id: 'u4', username: 'khaled', password: '1234', name: 'خالد وليد الزعبي', points: 185 },
-                { id: 'u5', username: 'ali', password: '1234', name: 'علي عبدالرحمن طارق', points: 25 },
-                { id: 'u6', username: 'bilal', password: '1234', name: 'بلال ناصر العمر', points: 65 },
-                { id: 'u7', username: 'hassan', password: '1234', name: 'حسن علي البدوي', points: 30 },
-                { id: 'u8', username: 'ibrahim', password: '1234', name: 'إبراهيم عادل الفارس', points: 90 },
-                { id: 'u9', username: 'saad', password: '1234', name: 'سعد فهد الدوسري', points: 110 },
-                { id: 'u10', username: 'tariq', password: '1234', name: 'طارق زياد النجار', points: 150 },
-                { id: 'u11', username: 'zaid', password: '1234', name: 'زيد ماجد القاسم', points: 55 },
-                { id: 'u12', username: 'hamza', password: '1234', name: 'حمزة سعيد الخطيب', points: 220 },
-                { id: 'u13', username: 'anas', password: '1234', name: 'أنس بلال الحمد', points: 35 },
-                { id: 'u14', username: 'mahmoud', password: '1234', name: 'محمود معاذ الأحمد', points: 15 },
-                { id: 'u15', username: 'mustafa', password: '1234', name: 'مصطفى سامر الشامي', points: 75 },
-                { id: 'u16', username: 'rami', password: '1234', name: 'رامي حسام الكردي', points: 20 },
-                { id: 'u17', username: 'sami', password: '1234', name: 'سامي نبيل الصالح', points: 60 },
-                { id: 'u18', username: 'waled', password: '1234', name: 'وليد حسين الخوري', points: 125 },
-                { id: 'u19', username: 'nabil', password: '1234', name: 'نبيل بدر العتيبي', points: 250 },
-                { id: 'u20', username: 'karim', password: '1234', name: 'كريم نواف السليمان', points: 50 }
-            ],
-            products: [
-                { id: 'P1', emoji: '📖', name: 'مصحف مجود', price: 120, stock: 8 },
-                { id: 'P2', emoji: '🖊️', name: 'قلم فاخر', price: 40, stock: 15 },
-                { id: 'P3', emoji: '📓', name: 'دفتر ملاحظات', price: 30, stock: 20 },
-                { id: 'P4', emoji: '🧃', name: 'عصير طبيعي', price: 15, stock: 25 },
-                { id: 'P5', emoji: '🏅', name: 'بطاقة إعفاء من واجب', price: 70, stock: 10 },
-                { id: 'P6', emoji: '📿', name: 'مسبحة خشبية', price: 45, stock: 12 },
-                { id: 'P7', emoji: '🎒', name: 'حقيبة ظهر', price: 190, stock: 4 },
-                { id: 'P8', emoji: '📚', name: 'كتاب قصص الأنبياء', price: 95, stock: 6 }
-            ],
-            orders: [
-                {
-                    id: 'ORD-101',
-                    studentId: 'u1',
-                    productId: 'P2',
-                    productName: 'قلم فاخر',
-                    productEmoji: '🖊️',
-                    price: 40,
-                    status: 'pending',
-                    createdAt: 'اليوم 05:30 م'
-                },
-                {
-                    id: 'ORD-102',
-                    studentId: 'u12',
-                    productId: 'P1',
-                    productName: 'مصحف مجود',
-                    productEmoji: '📖',
-                    price: 120,
-                    status: 'pending',
-                    createdAt: 'اليوم 06:15 م'
-                }
-            ]
-        };
+      <!-- تبويب الطلاب والنقاط -->
+      <div id="studentsTab" class="card">
+        <h3>إضافة حساب طالب جديد</h3>
+        <form id="addStudentForm" class="grid" style="align-items:end;">
+          <div>
+            <label>اسم الطالب الكامل</label>
+            <input type="text" id="newStudentName" required placeholder="مثال: عمر أحمد" />
+          </div>
+          <div>
+            <label>اسم المستخدم</label>
+            <input type="text" id="newStudentUser" required placeholder="مثال: omar1" />
+          </div>
+          <div>
+            <label>كلمة المرور</label>
+            <input type="text" id="newStudentPass" required placeholder="كلمة المرور" />
+          </div>
+          <div>
+            <label>نقاط البداية</label>
+            <input type="number" id="newStudentPoints" value="0" required />
+          </div>
+          <div>
+            <button type="submit" class="btn-gold" style="width:100%;">إضافة الطالب</button>
+          </div>
+        </form>
 
-        let state = { students: [], products: [], orders: [] };
-        let session = { role: null, studentId: null };
-        let currentUser = null;
-        let firestoreOps = null;
-        let dataLoaded = false;
+        <h3 style="margin-top:24px;">قائمة الطلاب وتعديل النقاط</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>اسم المستخدم</th>
+                <th>النقاط الحالية</th>
+                <th>تعديل النقاط</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="adminStudentsBody"></tbody>
+          </table>
+        </div>
+      </div>
 
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
+      <!-- تبويب المنتجات -->
+      <div id="productsTab" class="card hidden">
+        <h3>إضافة منتج جديد</h3>
+        <form id="addProductForm" class="grid" style="align-items:end;">
+          <div>
+            <label>اسم المنتج</label>
+            <input type="text" id="newProductName" required placeholder="مثال: مصحف جيب / قلم مميز" />
+          </div>
+          <div>
+            <label>السعر بالنقاط</label>
+            <input type="number" id="newProductPrice" min="1" required placeholder="مثال: 30" />
+          </div>
+          <div>
+            <button type="submit" class="btn-gold" style="width:100%;">إضافة المنتج</button>
+          </div>
+        </form>
+
+        <h3 style="margin-top:24px;">المنتجات الحالية</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>السعر بالنقاط</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- تبويب طلبات الشراء -->
+      <div id="ordersTab" class="card hidden">
+        <h3>طلبات الشراء الواردة من الطلاب</h3>
+        <div style="overflow-x:auto;">
+<table>
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>رصيده الحالي</th>
+                <th>المنتج</th>
+                <th>سعر المنتج</th>
+                <th>الحالة</th>
+                <th>القرار</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- تبويب حسابات المشرفين -->
+      <div id="adminsTab" class="card hidden">
+        <h3>إضافة حساب مشرف جديد</h3>
+        <form id="addAdminForm" class="grid" style="align-items:end;">
+          <div>
+            <label>اسم المشرف</label>
+            <input type="text" id="newAdminName" required placeholder="اسم المشرف" />
+          </div>
+          <div>
+            <label>اسم المستخدم</label>
+            <input type="text" id="newAdminUser" required placeholder="اسم المستخدم" />
+          </div>
+          <div>
+            <label>كلمة المرور</label>
+            <input type="text" id="newAdminPass" required placeholder="كلمة المرور" />
+          </div>
+          <div>
+            <button type="submit" class="btn-gold" style="width:100%;">إضافة مشرف</button>
+          </div>
+        </form>
+
+        <h3 style="margin-top:24px;">المشرفون الحاليون</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>اسم المستخدم</th>
+            </tr>
+          </thead>
+          <tbody id="adminListBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBz6-Q0NkqYhlkrxAF3dEXTeVMSpD2bRZc",
+      authDomain: "qubaa-store1.firebaseapp.com",
+      databaseURL: "https://qubaa-store1-default-rtdb.firebaseio.com",
+      projectId: "qubaa-store1",
+      storageBucket: "qubaa-store1.firebasestorage.app",
+      messagingSenderId: "772735004052",
+      appId: "1:772735004052:web:6be1a5adb0dbc01de27381"
+    };
+
+    const STORAGE_KEY = "quba_store_cloud_fallback_v1";
+    const DB_PATH = "quba_store_v1";
+
+    const defaultData = {
+      admins: [
+        { id: "adm-1", name: "المشرف العام", username: "admin", password: "123" }
+      ],
+      students: [],
+      products: [],
+      orders: []
+    };
+
+    function normalizeData(raw) {
+      const base = raw && typeof raw === "object" ? raw : {};
+      return {
+        admins: Array.isArray(base.admins) && base.admins.length > 0
+          ? base.admins
+          : structuredClone(defaultData.admins),
+        students: Array.isArray(base.students) ? base.students : [],
+        products: Array.isArray(base.products) ? base.products : [],
+        orders: Array.isArray(base.orders) ? base.orders : []
+      };
+    }
+
+    let state = normalizeData(JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"));
+    let currentUser = null;
+    let isAdminLoginMode = false;
+    let mosqueClicks = 0;
+    let mosqueClickTimer = null;
+    let dbRef = null;
+    let isCloudEnabled = false;
+
+    function initCloud() {
+      if (typeof firebase === "undefined") {
+        document.getElementById("syncStatus").textContent = "وضع محلي";
+        renderAll();
+        return;
+      }
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
         }
+        dbRef = firebase.database().ref(DB_PATH);
+        isCloudEnabled = true;
+        document.getElementById("syncStatus").textContent = "متصل سحابياً (مباشر)";
 
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-white border-gold-400 text-gold-900',
-                error: 'bg-rose-50 border-rose-300 text-rose-800',
-                warning: 'bg-amber-50 border-amber-300 text-amber-800'
-            };
-            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-lg text-sm font-bold fade-in ${colors[type] || colors.success}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.25s ease';
-                setTimeout(() => toast.remove(), 250);
-            }, 3000);
+        dbRef.on("value", (snapshot) => {
+          const val = snapshot.val();
+          if (!val) {
+            dbRef.set(state);
+            return;
+          }
+          state = normalizeData(val);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+        }, (err) => {
+          console.error(err);
+          document.getElementById("syncStatus").textContent = "خطأ في الاتصال السحابي";
+        });
+      } catch (err) {
+        console.error(err);
+        document.getElementById("syncStatus").textContent = "وضع محلي";
+      }
+    }
+function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (isCloudEnabled && dbRef) {
+        dbRef.set(state).catch(() => showToast("تعذر إرسال التحديث للسحابة"));
+      } else {
+        renderAll();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.style.display = "none";
+      }, 3200);
+    }
+
+    document.getElementById("mosqueIcon").addEventListener("click", () => {
+      mosqueClicks++;
+      clearTimeout(mosqueClickTimer);
+      mosqueClickTimer = setTimeout(() => {
+        mosqueClicks = 0;
+      }, 1500);
+
+      if (mosqueClicks >= 5) {
+        mosqueClicks = 0;
+        toggleAdminLogin(true);
+        showToast("تم فتح واجهة دخول المشرف");
+      }
+    });
+
+    function toggleAdminLogin(adminMode) {
+      isAdminLoginMode = adminMode;
+      document.getElementById("loginTitle").textContent = adminMode
+        ? "دخول المشرف - متجر مسجد قباء"
+        : "متجر مسجد قباء";
+      document.getElementById("loginSubtitle").textContent = adminMode
+        ? "أدخل بيانات حساب المشرف للتحكم الكامل بالموقع"
+        : "سجل دخولك بحساب الطالب لاستعراض النقاط وشراء المنتجات";
+      document.getElementById("backToStudentBtn").classList.toggle("hidden", !adminMode);
+      document.getElementById("loginForm").reset();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("usernameInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+
+      if (isAdminLoginMode) {
+        const admin = state.admins.find(
+          (a) => a.username === username && a.password === password
+        );
+        if (!admin) {
+          showToast("بيانات دخول المشرف غير صحيحة");
+          return;
         }
-
-        function handleLogoTap() {
-            logoTapCount++;
-            clearTimeout(logoTapTimer);
-            if (logoTapCount >= 5) {
-                logoTapCount = 0;
-                document.getElementById('adminUsernameInput').value = '';
-                document.getElementById('adminPasswordInput').value = '';
-                document.getElementById('adminLoginModal').classList.remove('hidden');
-                setTimeout(() => document.getElementById('adminUsernameInput').focus(), 80);
-                return;
-            }
-            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 3000);
+        currentUser = { role: "admin", id: admin.id };
+      } else {
+        const student = state.students.find(
+          (s) => s.username === username && s.password === password
+        );
+        if (!student) {
+          showToast("اسم المستخدم أو كلمة المرور غير صحيحة");
+          return;
         }
+        currentUser = { role: "student", id: student.id };
+      }
 
-        function handleStudentLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('loginUsername').value.trim().toLowerCase();
-            const password = document.getElementById('loginPassword').value;
-            const student = state.students.find(s => s.username.toLowerCase() === username && s.password === password);
-            if (!student) {
-                showToast('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
-                return;
-            }
-            session = { role: 'student', studentId: student.id };
-            document.getElementById('loginUsername').value = '';
-            document.getElementById('loginPassword').value = '';
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('adminApp').classList.add('hidden');
-            document.getElementById('studentApp').classList.remove('hidden');
-            switchStudentTab('store');
-            renderStudentApp();
-            showToast(`أهلاً بك يا ${student.name}!`);
-        }
+      document.getElementById("loginForm").reset();
+      renderAll();
+    });
 
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('adminUsernameInput').value.trim();
-            const password = document.getElementById('adminPasswordInput').value;
-            if (username !== ADMIN_USERNAME || password !== ADMIN_PASSWORD) {
-                showToast('بيانات دخول المشرف غير صحيحة', 'error');
-                return;
-            }
-            closeModal('adminLoginModal');
-            session = { role: 'admin', studentId: null };
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('studentApp').classList.add('hidden');
-            document.getElementById('adminApp').classList.remove('hidden');
-            switchAdminTab('orders');
-            renderAdminApp();
-            showToast('تم تسجيل الدخول إلى لوحة المشرف');
-        }
+    function logout() {
+      currentUser = null;
+      toggleAdminLogin(false);
+      renderAll();
+    }
 
-        function logout() {
-            session = { role: null, studentId: null };
-            document.getElementById('studentApp').classList.add('hidden');
-            document.getElementById('adminApp').classList.add('hidden');
-            document.getElementById('loginScreen').classList.remove('hidden');
-            showToast('تم تسجيل الخروج بنجاح', 'warning');
-        }
+    document.getElementById("addStudentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newStudentName").value.trim();
+      const username = document.getElementById("newStudentUser").value.trim();
+      const password = document.getElementById("newStudentPass").value.trim();
+      const points = parseInt(document.getElementById("newStudentPoints").value, 10) || 0;
 
-        function switchStudentTab(tab) {
-            const storeTab = document.getElementById('studentStoreTab');
-            const ordersTab = document.getElementById('studentOrdersTab');
-            const btnStore = document.getElementById('tabStuStore');
-            const btnOrders = document.getElementById('tabStuOrders');
-            if (!storeTab || !ordersTab) return;
+      if (state.students.some((s) => s.username === username)) {
+        showToast("اسم المستخدم موجود مسبقاً");
+        return;
+      }
 
-            if (tab === 'store') {
-                storeTab.classList.remove('hidden');
-                ordersTab.classList.add('hidden');
-                btnStore.className = 'px-5 py-2.5 rounded-xl gold-gradient text-white font-bold text-sm shadow-sm transition';
-                btnOrders.className = 'px-5 py-2.5 rounded-xl bg-white text-gray-600 border border-gold-200 font-bold text-sm transition';
-            } else {
-                storeTab.classList.add('hidden');
-                ordersTab.classList.remove('hidden');
-                btnOrders.className = 'px-5 py-2.5 rounded-xl gold-gradient text-white font-bold text-sm shadow-sm transition';
-                btnStore.className = 'px-5 py-2.5 rounded-xl bg-white text-gray-600 border border-gold-200 font-bold text-sm transition';
-            }
-        }
+      state.students.push({
+        id: "stu-" + Date.now(),
+        name,
+        username,
+        password,
+        points
+      });
+      e.target.reset();
+      persistState();
+      showToast("تمت إضافة الطالب ومزامنته");
+    });
 
-        function renderStudentApp() {
-            const student = state.students.find(s => s.id === session.studentId);
-            if (!student) return;
+    function adjustPoints(studentId, delta) {
+      const student = state.students.find((s) => s.id === studentId);
+      if (!student) return;
+      student.points += delta;
+      persistState();
+      showToast(تم تعديل نقاط ${student.name} (${delta > 0 ? "+" + delta : delta}));
+    }
 
-            document.getElementById('stuHeaderName').textContent = student.name;
-            document.getElementById('stuHeaderUsername').textContent = '@' + student.username;
-            document.getElementById('stuCardName').textContent = student.name;
-            document.getElementById('stuCardPoints').textContent = student.points;
+    function deleteStudent(studentId) {
+      state.students = state.students.filter((s) => s.id !== studentId);
+      state.orders = state.orders.filter((o) => o.studentId !== studentId);
+      persistState();
+      showToast("تم حذف حساب الطالب");
+    }
 
-            const productsGrid = document.getElementById('studentProductsGrid');
-            productsGrid.innerHTML = state.products.map(p => {
-                const canAfford = student.points >= p.price;
-                const inStock = p.stock > 0;
-                const disabled = !canAfford || !inStock;
-                let btnText = 'شراء الآن';
-                if (!inStock) btnText = 'نفدت الكمية';
-                else if (!canAfford) btnText = 'رصيد غير كافٍ';
-
-                return `
-                    <div class="bg-white rounded-2xl border border-gold-200 shadow-sm p-5 flex flex-col justify-between gap-4 hover:border-gold-400 transition">
-                        <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl gold-gradient-soft border border-gold-200 flex items-center justify-center text-2xl">${p.emoji}</div>
-                            <div>
-                                <h3 class="font-extrabold text-gray-800">${p.name}</h3>
-                                <p class="text-xs text-gray-500">المتوفر: ${p.stock}</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-gold-100">
-                            <span class="font-extrabold text-gold-800">${p.price} نقطة</span>
-                            <button type="button" ${disabled ? 'disabled' : `onclick="buyProduct('${p.id}')"`}
-                                class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${disabled ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'gold-gradient text-white shadow-sm hover:opacity-95'}">
-                                ${btnText}
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const ordersList = document.getElementById('studentOrdersList');
-            const myOrders = state.orders.filter(o => o.studentId === student.id).slice().reverse();
-            if (myOrders.length === 0) {
-                ordersList.innerHTML = `<div class="bg-white rounded-2xl border border-gold-200 p-8 text-center text-gray-500 text-sm">لا توجد طلبات حتى الآن</div>`;
-            } else {
-                ordersList.innerHTML = myOrders.map(o => {
-                    const statusMap = {
-                        pending: { label: 'قيد المراجعة', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
-                        approved: { label: 'تم القبول', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-                        rejected: { label: 'مرفوض', cls: 'bg-rose-50 text-rose-700 border-rose-200' }
-                    };
-                    const st = statusMap[o.status] || statusMap.pending;
-                    return `
-                        <div class="bg-white rounded-2xl border border-gold-200 p-4 flex items-center justify-between gap-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl gold-gradient-soft flex items-center justify-center text-xl">${o.productEmoji}</div>
-                                <div>
-                                    <p class="font-bold text-gray-800 text-sm">${o.productName}</p>
-                                    <p class="text-xs text-gray-500">${o.price} نقطة • ${o.createdAt}</p>
-                                </div>
-                            </div>
-                            <span class="text-xs font-bold px-3 py-1 rounded-full border ${st.cls}">${st.label}</span>
-                        </div>
-                    `;
-                }).join('');
-            }
-        }
-
-        function buyProduct(productId) {
-            const student = state.students.find(s => s.id === session.studentId);
-            const product = state.products.find(p => p.id === productId);
-            if (!student || !product) return;
-            if (student.points < product.price || product.stock <= 0) {
-                showToast('لا يمكن إتمام الطلب: رصيدك غير كافٍ أو المنتج غير متوفر', 'error');
-                return;
-            }
-            const newOrder = {
-                id: 'ORD-' + Math.floor(100 + Math.random() * 900),
-                studentId: student.id,
-                productId: product.id,
-                productName: product.name,
-                productEmoji: product.emoji,
-                price: product.price,
-                status: 'pending',
-                createdAt: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-            };
-            if (firestoreOps) firestoreOps.saveDoc('orders', newOrder.id, newOrder);
-            showToast(`تم إرسال طلب (${product.name}) للمشرف للمراجعة`);
-        }
-
-        function switchAdminTab(tab) {
-            const tabs = ['orders', 'students', 'products'];
-            tabs.forEach(t => {
-                const cap = t.charAt(0).toUpperCase() + t.slice(1);
-                const section = document.getElementById('adminTab' + cap);
-                const btn = document.getElementById('btnAdmin' + cap);
-                if (section) section.classList.toggle('hidden', t !== tab);
-                if (btn) {
-                    btn.className = t === tab
-                        ? 'px-5 py-2.5 rounded-xl gold-gradient text-white font-bold text-sm shadow-sm transition'
-                        : 'px-5 py-2.5 rounded-xl bg-white text-gray-700 border border-gold-200 font-bold text-sm transition';
-                }
-            });
-        }
-
-        function renderAdminApp() {
-            const pendingOrders = state.orders.filter(o => o.status === 'pending');
-            const badge = document.getElementById('pendingCountBadge');
-            if (badge) badge.textContent = pendingOrders.length;
-
-            const ordersContainer = document.getElementById('adminPendingOrders');
-            if (pendingOrders.length === 0) {
-                ordersContainer.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-gold-200 p-8 text-center text-gray-500 text-sm">لا توجد طلبات معلقة حالياً</div>`;
-            } else {
-                ordersContainer.innerHTML = pendingOrders.map(o => {
-                    const stu = state.students.find(s => s.id === o.studentId);
-                    const prod = state.products.find(p => p.id === o.productId);
-                    const stuName = stu ? stu.name : 'طالب محذوف';
-                    const stuUser = stu ? '@' + stu.username : '';
-                    const stuPts = stu ? stu.points : 0;
-                    const stock = prod ? prod.stock : 0;
-                    const enoughPts = stuPts >= o.price;
-
-                    return `
-                        <div class="bg-white rounded-2xl border-2 border-gold-300 shadow-sm p-5 space-y-4">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-12 h-12 rounded-2xl gold-gradient-soft border border-gold-200 flex items-center justify-center text-2xl">${o.productEmoji}</div>
-                                    <div>
-                                        <h3 class="font-extrabold text-gray-800">${o.productName}</h3>
-                                        <p class="text-xs text-gray-500">${o.createdAt} • ${o.id}</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${enoughPts ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
-                                    ${enoughPts ? 'الرصيد كافٍ ✓' : 'الرصيد غير كافٍ ✕'}
-                                </span>
-                            </div>
-
-                            <div class="bg-gold-50/70 rounded-xl p-3 border border-gold-100 text-sm space-y-1">
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">الطالب:</span>
-                                    <span class="font-bold text-gray-800">${stuName} <span class="font-mono text-xs text-gold-700">${stuUser}</span></span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">رصيده الحالي:</span>
-                                    <span class="font-extrabold ${enoughPts ? 'text-gold-700' : 'text-rose-600'}">${stuPts} نقطة</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-500">السعر / المخزون:</span>
-                                    <span class="font-extrabold text-gray-800">${o.price} نقطة • (متوفر: ${stock})</span>
-                                </div>
-                            </div>
-
-                            <div class="flex gap-2">
-                                <button onclick="processOrder('${o.id}', true)" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">قبول الطلب</button>
-                                <button onclick="processOrder('${o.id}', false)" class="flex-1 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-sm transition">رفض</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            document.getElementById('adminStudentsBody').innerHTML = state.students.map(s => `
-                <tr class="hover:bg-gold-50/40">
-                    <td class="py-3 px-4 font-mono font-bold text-gold-700 text-xs">${s.username}</td>
-                    <td class="py-3 px-4 font-mono text-gray-600 text-xs">${s.password}</td>
-                    <td class="py-3 px-4 font-bold text-gray-800">${s.name}</td>
-                    <td class="py-3 px-4">
-                        <span class="px-3 py-1 rounded-full bg-gold-100 text-gold-900 font-extrabold text-xs">${s.points} نقطة</span>
-                    </td>
-                    <td class="py-3 px-4 text-left whitespace-nowrap space-x-1 space-x-reverse">
-                        <button onclick="adjustStudentPoints('${s.id}', 10)" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold">+10</button>
-                        <button onclick="adjustStudentPoints('${s.id}', -10)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold">-10</button>
-                        <button onclick="openEditStudent('${s.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 text-xs font-bold">تعديل</button>
-                        <button onclick="deleteStudent('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold">حذف</button>
-                    </td>
-                </tr>
-            `).join('');
-
-            const btnDist = document.getElementById('btnDistributeSalary');
-            if (btnDist) btnDist.textContent = `توزيع للجميع (${state.students.length})`;
-
-            const adminProductsGrid = document.getElementById('adminProductsGrid');
-            if (adminProductsGrid) {
-                adminProductsGrid.innerHTML = state.products.map(p => `
-                    <div class="bg-white rounded-2xl border border-gold-200 shadow-sm p-4 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl gold-gradient-soft border border-gold-200 flex items-center justify-center text-2xl">${p.emoji}</div>
-                            <div>
-                                <h4 class="font-extrabold text-gray-800">${p.name}</h4>
-                                <p class="text-xs text-gray-500">${p.price} نقطة • المتوفر: ${p.stock}</p>
-                            </div>
-                        </div>
-                        <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold">
-                            حذف
-                        </button>
-                    </div>
-                `).join('');
-            }
-        }
-
-        function processOrder(orderId, approve) {
-            const order = state.orders.find(o => o.id === orderId);
-            if (!order) return;
-            const stu = state.students.find(s => s.id === order.studentId);
-            const prod = state.products.find(p => p.id === order.productId);
-
-            if (approve) {
-                if (!stu || stu.points < order.price) {
-                    showToast('رصيد الطالب غير كافٍ لقبول الطلب', 'error');
-                    return;
-                }
-                if (!prod || prod.stock <= 0) {
-                    showToast('المنتج غير متوفر في المخزون', 'error');
-                    return;
-                }
-                const updatedStu = { ...stu, points: stu.points - order.price };
-                const updatedProd = { ...prod, stock: prod.stock - 1 };
-                const updatedOrder = { ...order, status: 'approved' };
-                if (firestoreOps) {
-                    firestoreOps.saveDoc('students', stu.id, updatedStu);
-                    firestoreOps.saveDoc('products', prod.id, updatedProd);
-                    firestoreOps.saveDoc('orders', order.id, updatedOrder);
-                }
-                showToast(`تم قبول طلب ${stu.name} وخصم ${order.price} نقطة`);
-            } else {
-                const updatedOrder = { ...order, status: 'rejected' };
-                if (firestoreOps) firestoreOps.saveDoc('orders', order.id, updatedOrder);
-                showToast('تم رفض الطلب', 'warning');
-            }
-        }
-
-        function distributeBiweeklySalary() {
-            const amount = Math.max(0, parseInt(document.getElementById('salaryAmountInput').value, 10) || 0);
-            const reason = document.getElementById('salaryReasonInput').value.trim();
-            if (amount <= 0) {
-                showToast('أدخل عدد نقاط صحيح للتوزيع', 'error');
-                return;
-            }
-            if (firestoreOps) {
-                state.students.forEach(s => {
-                    firestoreOps.saveDoc('students', s.id, { ...s, points: s.points + amount });
-                });
-            }
-            document.getElementById('salaryReasonInput').value = '';
-            const reasonText = reason ? ` — السبب: ${reason}` : '';
-            showToast(`تم توزيع ${amount} نقطة لجميع الطلاب (${state.students.length})${reasonText}`);
-        }
-
-        function handleAddStudent(e) {
-            e.preventDefault();
-            const name = document.getElementById('newStudentName').value.trim();
-            const username = document.getElementById('newStudentUsername').value.trim().toLowerCase();
-            const password = document.getElementById('newStudentPassword').value.trim() || '1234';
-            const points = Math.max(0, parseInt(document.getElementById('newStudentPoints').value, 10) || 0);
-            if (!name || !username) return;
-            if (state.students.some(s => s.username.toLowerCase() === username)) {
-                showToast('اسم المستخدم مستخدم بالفعل، اختر اسماً آخر', 'error');
-                return;
-            }
-            const newStu = { id: 'u' + Date.now(), username, password, name, points };
-            if (firestoreOps) firestoreOps.saveDoc('students', newStu.id, newStu);
-            e.target.reset();
-            document.getElementById('newStudentPassword').value = '1234';
-            document.getElementById('newStudentPoints').value = '0';
-            showToast(`تمت إضافة الطالب ${name} (${username})`);
-        }
-
-        function adjustStudentPoints(id, delta) {
-            const s = state.students.find(st => st.id === id);
-            if (!s) return;
-            const newPoints = Math.max(0, s.points + delta);
-            if (firestoreOps) firestoreOps.saveDoc('students', s.id, { ...s, points: newPoints });
-            showToast(`تم تعديل رصيد ${s.name} إلى ${newPoints} نقطة`);
-        }
-
-        function deleteStudent(id) {
-            const s = state.students.find(st => st.id === id);
-            if (!s) return;
-            if (firestoreOps) firestoreOps.removeDoc('students', id);
-            showToast(`تم حذف الطالب ${s.name}`, 'warning');
-        }
-
-        function openEditStudent(id) {
-            const s = state.students.find(st => st.id === id);
-            if (!s) return;
-            document.getElementById('editStuId').value = s.id;
-            document.getElementById('editStuLabel').textContent = `${s.name} (@${s.username})`;
-            document.getElementById('editStuPoints').value = s.points;
-            document.getElementById('editStuPassword').value = s.password;
-            document.getElementById('editStudentModal').classList.remove('hidden');
-        }
-
-        function saveStudentBalance() {
-            const id = document.getElementById('editStuId').value;
-            const s = state.students.find(st => st.id === id);
-            if (!s) return;
-            const newPoints = Math.max(0, parseInt(document.getElementById('editStuPoints').value, 10) || 0);
-            const newPass = document.getElementById('editStuPassword').value.trim() || s.password;
-            if (firestoreOps) firestoreOps.saveDoc('students', s.id, { ...s, points: newPoints, password: newPass });
-            closeModal('editStudentModal');
-            showToast(`تم تحديث بيانات ${s.name}`);
-        }
-
-        function handleAddProduct(e) {
-            e.preventDefault();
-            const emoji = document.getElementById('newProdEmoji').value.trim() || '🎁';
-            const name = document.getElementById('newProdName').value.trim();
-            const price = Math.max(1, parseInt(document.getElementById('newProdPrice').value, 10) || 1);
-            const stock = Math.max(0, parseInt(document.getElementById('newProdStock').value, 10) || 0);
-            if (!name) return;
-            const newProd = { id: 'P' + Date.now(), emoji, name, price, stock };
-            if (firestoreOps) firestoreOps.saveDoc('products', newProd.id, newProd);
-            e.target.reset();
-            document.getElementById('newProdEmoji').value = '🎁';
-            document.getElementById('newProdPrice').value = '50';
-            document.getElementById('newProdStock').value = '10';
-            showToast(`تمت إضافة المنتج (${name})`);
-        }
-
-        function deleteProduct(id) {
-            const p = state.products.find(pr => pr.id === id);
-            if (!p) return;
-            if (firestoreOps) firestoreOps.removeDoc('products', id);
-            showToast(`تم حذف المنتج (${p.name})`, 'warning');
-        }
-
-        function refreshActiveView() {
-            if (session.role === 'student') renderStudentApp();
-            if (session.role === 'admin') renderAdminApp();
-        }
-    </script>
-
-    <!-- ربط Firebase (Auth + Firestore) للمزامنة الفورية بين الأجهزة -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-
-        async function initFirebase() {
-            if (!firebaseConfig) {
-                state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                showToast('إعدادات السحابة غير متوفرة حالياً، يتم التشغيل بالبيانات الافتراضية', 'warning');
-                return;
-            }
-            try {
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                const db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-                currentUser = auth.currentUser;
-                if (!currentUser) return;
-
-                const colPath = (name) => collection(db, 'artifacts', appId, 'public', 'data', name);
-                const docPath = (name, id) => doc(db, 'artifacts', appId, 'public', 'data', name, id);
-
-                firestoreOps = {
-                    saveDoc: async (colName, id, data) => {
-                        if (!currentUser) return;
-                        try {
-                            await setDoc(docPath(colName, id), data);
-                        } catch (err) {
-                            console.error('Firestore save error:', err);
-                            showToast('تعذر حفظ التغيير في قاعدة البيانات', 'error');
-                        }
-                    },
-                    removeDoc: async (colName, id) => {
-                        if (!currentUser) return;
-                        try {
-                            await deleteDoc(docPath(colName, id));
-                        } catch (err) {
-                            console.error('Firestore delete error:', err);
-                            showToast('تعذر حذف العنصر من قاعدة البيانات', 'error');
-                        }
-                    }
-                };
-
-                // تهيئة البيانات الافتراضية إذا كانت قاعدة البيانات فارغة
-                const studentsSnap = await getDocs(colPath('students'));
-                if (studentsSnap.empty) {
-                    await Promise.all([
-                        ...DEFAULT_DATA.students.map(s => setDoc(docPath('students', s.id), s)),
-                        ...DEFAULT_DATA.products.map(p => setDoc(docPath('products', p.id), p)),
-                        ...DEFAULT_DATA.orders.map(o => setDoc(docPath('orders', o.id), o))
-                    ]);
-                }
-
-                // مستمعات المزامنة اللحظية
-                onSnapshot(colPath('students'), (snap) => {
-                    state.students = snap.docs.map(d => d.data());
-                    refreshActiveView();
-                }, (err) => console.error('Students listener error:', err));
-
-                onSnapshot(colPath('products'), (snap) => {
-                    state.products = snap.docs.map(d => d.data());
-                    refreshActiveView();
-                }, (err) => console.error('Products listener error:', err));
-
-                onSnapshot(colPath('orders'), (snap) => {
-                    state.orders = snap.docs.map(d => d.data());
-                    refreshActiveView();
-                }, (err) => console.error('Orders listener error:', err));
-
-                dataLoaded = true;
-            } catch (err) {
-                console.error('Firebase init error:', err);
-                showToast('حدث خطأ أثناء الاتصال بقاعدة البيانات', 'error');
-            }
-        }
-
-        initFirebase();
-    </script>
-</body>
-</html>
+    document.getElementById("addProdu
