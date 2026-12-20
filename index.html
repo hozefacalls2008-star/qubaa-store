@@ -676,7 +676,7 @@
       if (!student) return;
       student.points += delta;
       persistState();
-      showToast(تم تعديل نقاط ${student.name} (${delta > 0 ? "+" + delta : delta}));
+      showToast(`تم تعديل نقاط ${student.name} (${delta > 0 ? "+" + delta : delta})`);
     }
 
     function deleteStudent(studentId) {
