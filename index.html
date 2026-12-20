@@ -186,7 +186,8 @@
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 16px;
     }
-.product-card {
+    
+    .product-card {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
@@ -278,7 +279,6 @@
     }
   </style>
 
-  <!-- Firebase Compat SDK للمزامنة السحابية الفورية -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
@@ -297,7 +297,6 @@
   </header>
 
   <div class="container">
-    <!-- واجهة تسجيل الدخول للطلاب + دخول المشرف المخفي -->
     <section id="loginSection" class="card login-box">
       <div class="mosque-btn" id="mosqueIcon" title="أيقونة المسجد">🕌</div>
       <h1 id="loginTitle">متجر مسجد قباء</h1>
@@ -320,7 +319,6 @@
       </button>
     </section>
 
-    <!-- واجهة الطالب -->
     <section id="studentSection" class="hidden">
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
         <div>
@@ -331,11 +329,11 @@
           رصيدك: <span id="studentPointsDisplay">0</span> نقطة
         </div>
       </div>
-<div class="card">
+
+      <div class="card">
         <h2>المنتجات المتاحة</h2>
         <div id="studentProductsGrid" class="grid"></div>
       </div>
-
       <div class="card">
         <h2>طلباتي</h2>
         <table>
@@ -351,7 +349,6 @@
       </div>
     </section>
 
-    <!-- لوحة المشرف الكاملة -->
     <section id="adminSection" class="hidden">
       <div class="card">
         <h2>لوحة إدارة المشرف - متجر مسجد قباء</h2>
@@ -364,7 +361,6 @@
         </div>
       </div>
 
-      <!-- تبويب الطلاب والنقاط -->
       <div id="studentsTab" class="card">
         <h3>إضافة حساب طالب جديد</h3>
         <form id="addStudentForm" class="grid" style="align-items:end;">
@@ -406,7 +402,6 @@
         </div>
       </div>
 
-      <!-- تبويب المنتجات -->
       <div id="productsTab" class="card hidden">
         <h3>إضافة منتج جديد</h3>
         <form id="addProductForm" class="grid" style="align-items:end;">
@@ -436,11 +431,10 @@
         </table>
       </div>
 
-      <!-- تبويب طلبات الشراء -->
       <div id="ordersTab" class="card hidden">
         <h3>طلبات الشراء الواردة من الطلاب</h3>
         <div style="overflow-x:auto;">
-<table>
+          <table>
             <thead>
               <tr>
                 <th>الطالب</th>
@@ -455,8 +449,6 @@
           </table>
         </div>
       </div>
-
-      <!-- تبويب حسابات المشرفين -->
       <div id="adminsTab" class="card hidden">
         <h3>إضافة حساب مشرف جديد</h3>
         <form id="addAdminForm" class="grid" style="align-items:end;">
@@ -492,7 +484,6 @@
   </div>
 
   <div id="toast" class="toast"></div>
-
   <script>
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBz6-Q0NkqYhlkrxAF3dEXTeVMSpD2bRZc",
@@ -521,7 +512,7 @@
       return {
         admins: Array.isArray(base.admins) && base.admins.length > 0
           ? base.admins
-          : structuredClone(defaultData.admins),
+          : JSON.parse(JSON.stringify(defaultData.admins)),
         students: Array.isArray(base.students) ? base.students : [],
         products: Array.isArray(base.products) ? base.products : [],
         orders: Array.isArray(base.orders) ? base.orders : []
@@ -547,9 +538,16 @@
         if (!firebase.apps.length) {
           firebase.initializeApp(FIREBASE_CONFIG);
         }
-        dbRef = firebase.database().ref(DB_PATH);
+        const db = firebase.database();
+        dbRef = db.ref(DB_PATH);
         isCloudEnabled = true;
-        document.getElementById("syncStatus").textContent = "متصل سحابياً (مباشر)";
+
+        db.ref(".info/connected").on("value", (snap) => {
+          const connected = snap.val() === true;
+          document.getElementById("syncStatus").textContent = connected
+            ? "متصل سحابياً (مباشر)"
+            : "جاري الاتصال...";
+        });
 
         dbRef.on("value", (snapshot) => {
           const val = snapshot.val();
@@ -569,12 +567,12 @@
         document.getElementById("syncStatus").textContent = "وضع محلي";
       }
     }
-function persistState() {
+
+    function persistState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
       if (isCloudEnabled && dbRef) {
         dbRef.set(state).catch(() => showToast("تعذر إرسال التحديث للسحابة"));
-      } else {
-        renderAll();
       }
     }
 
@@ -688,4 +686,233 @@ function persistState() {
       showToast("تم حذف حساب الطالب");
     }
 
-    document.getElementById("addProdu
+    document.getElementById("addProductForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newProductName").value.trim();
+      const price = parseInt(document.getElementById("newProductPrice").value, 10) || 1;
+      state.products.push({
+        id: "prd-" + Date.now(),
+        name,
+        price
+      });
+      e.target.reset();
+      persistState();
+      showToast("تمت إضافة المنتج");
+    });
+
+    function deleteProduct(productId) {
+      state.products = state.products.filter((p) => p.id !== productId);
+      persistState();
+      showToast("تم حذف المنتج");
+    }
+
+    function requestOrder(productId) {
+      if (!currentUser || currentUser.role !== "student") return;
+      const student = state.students.find((s) => s.id === currentUser.id);
+      const product = state.products.find((p) => p.id === productId);
+      if (!student || !product) return;
+
+      if (student.points < product.price) {
+        showToast("رصيدك الحالي غير كافٍ لشراء هذا المنتج");
+        return;
+      }
+
+    state.orders.push({
+        id: "ord-" + Date.now(),
+        studentId: student.id,
+        studentName: student.name,
+        productId: product.id,
+        productName: product.name,
+        price: product.price,
+        status: "pending"
+      });
+      persistState();
+      showToast("تم إرسال طلب الشراء للمشرف");
+    }
+
+    function decideOrder(orderId, approve) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order || order.status !== "pending") return;
+      const student = state.students.find((s) => s.id === order.studentId);
+
+      if (approve) {
+        if (!student || student.points < order.price) {
+          showToast("رصيد الطالب غير كافٍ لإتمام الطلب");
+          return;
+        }
+        student.points -= order.price;
+        order.status = "approved";
+        showToast("تمت الموافقة على الطلب وخصم النقاط");
+      } else {
+        order.status = "rejected";
+        showToast("تم رفض الطلب");
+      }
+      persistState();
+    }
+
+    document.getElementById("addAdminForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newAdminName").value.trim();
+      const username = document.getElementById("newAdminUser").value.trim();
+      const password = document.getElementById("newAdminPass").value.trim();
+
+      if (state.admins.some((a) => a.username === username)) {
+        showToast("اسم مستخدم المشرف موجود مسبقاً");
+        return;
+      }
+
+      state.admins.push({
+        id: "adm-" + Date.now(),
+        name,
+        username,
+        password
+      });
+      e.target.reset();
+      persistState();
+      showToast("تمت إضافة حساب المشرف");
+    });
+
+    function switchAdminTab(tabId) {
+      ["studentsTab", "productsTab", "ordersTab", "adminsTab"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
+      });
+    }
+
+    function renderAll() {
+      const loginSec = document.getElementById("loginSection");
+      const studentSec = document.getElementById("studentSection");
+      const adminSec = document.getElementById("adminSection");
+      const headerActions = document.getElementById("headerActions");
+
+      if (!currentUser) {
+        loginSec.classList.remove("hidden");
+        studentSec.classList.add("hidden");
+        adminSec.classList.add("hidden");
+        headerActions.classList.add("hidden");
+        return;
+      }
+
+      loginSec.classList.add("hidden");
+      headerActions.classList.remove("hidden");
+
+      if (currentUser.role === "student") {
+        const student = state.students.find((s) => s.id === currentUser.id);
+        if (!student) {
+          logout();
+          return;
+        }
+        studentSec.classList.remove("hidden");
+        adminSec.classList.add("hidden");
+        document.getElementById("currentUserBadge").textContent = الطالب: ${student.name};
+        document.getElementById("studentNameDisplay").textContent = student.name;
+        document.getElementById("studentPointsDisplay").textContent = student.points;
+
+        const grid = document.getElementById("studentProductsGrid");
+        grid.innerHTML = state.products.length === 0
+          ? '<p class="muted">لا توجد منتجات متاحة حالياً.</p>'
+          : state.products.map((p) => 
+              <div class="product-card">
+                <div>
+                  <h3>${p.name}</h3>
+                  <span class="price-tag">${p.price} نقطة</span>
+                </div>
+                <button class="btn-gold" ${student.points < p.price ? "disabled" : ""} onclick="requestOrder('${p.id}')">
+                  ${student.points < p.price ? "نقاط غير كافية" : "طلب شراء"}
+                </button>
+              </div>
+            ).join("");
+
+        const myOrders = state.orders.filter((o) => o.studentId === student.id);  
+        document.getElementById("studentOrdersBody").innerHTML = myOrders.length === 0
+          ? '<tr><td colspan="3" class="muted">لا توجد طلبات بعد.</td></tr>'
+          : myOrders.map((o) => {
+              const statusText = o.status === "approved"
+                ? "مقبول"
+                : o.status === "rejected"
+                  ? "مرفوض"
+                  : "قيد الانتظار";
+              return <tr><td>${o.productName}</td><td>${o.price} نقطة</td><td>${statusText}</td></tr>;
+            }).join("");
+      } else if (currentUser.role === "admin") {
+        const admin = state.admins.find((a) => a.id === currentUser.id);
+        if (!admin) {
+          logout();
+          return;
+        }
+        adminSec.classList.remove("hidden");
+        studentSec.classList.add("hidden");
+        document.getElementById("currentUserBadge").textContent = مشرف: ${admin.name};
+
+        document.getElementById("adminStudentsBody").innerHTML = state.students.length === 0
+          ? '<tr><td colspan="5" class="muted">لا يوجد طلاب مسجلون بعد.</td></tr>'
+          : state.students.map((s) => 
+              <tr>
+                <td>${s.name}</td>
+                <td>${s.username}</td>
+                <td><strong>${s.points}</strong></td>
+                <td>
+                  <div class="point-controls">
+                    <button class="btn-success" onclick="adjustPoints('${s.id}', 5)">+5</button>
+                    <button class="btn-success" onclick="adjustPoints('${s.id}', 10)">+10</button>
+                    <button class="btn-danger" onclick="adjustPoints('${s.id}', -5)">-5</button>
+                  </div>
+                </td>
+                <td><button class="btn-danger" onclick="deleteStudent('${s.id}')">حذف</button></td>
+              </tr>
+            ).join("");
+
+        document.getElementById("adminProductsBody").innerHTML = state.products.length === 0
+          ? '<tr><td colspan="3" class="muted">لا توجد منتجات مضافة بعد.</td></tr>'
+          : state.products.map((p) => 
+              <tr>
+                <td>${p.name}</td>
+                <td>${p.price} نقطة</td>
+                <td><button class="btn-danger" onclick="deleteProduct('${p.id}')">حذف</button></td>
+              </tr>
+            ).join("");
+
+        const pendingCount = state.orders.filter((o) => o.status === "pending").length;
+        document.getElementById("pendingOrdersCount").textContent = pendingCount;
+
+        document.getElementById("adminOrdersBody").innerHTML = state.orders.length === 0
+          ? '<tr><td colspan="6" class="muted">لا توجد طلبات شراء حالياً.</td></tr>'
+          : state.orders.map((o) => {
+              const st = state.students.find((s) => s.id === o.studentId);
+              const currentPts = st ? st.points : 0;
+              const statusLabel = o.status === "approved"
+                ? "مقبول"
+                : o.status === "rejected"
+                  ? "مرفوض"
+                  : "قيد الانتظار";
+              const actionsHtml = o.status === "pending"
+                ? <div class="point-controls">
+                     <button class="btn-success" onclick="decideOrder('${o.id}', true)">قبول</button>
+                     <button class="btn-danger" onclick="decideOrder('${o.id}', false)">رفض</button>
+                   </div>
+                : <span class="muted">تم البت</span>;
+              return 
+                <tr>
+                  <td>${o.studentName}</td>
+                  <td>${currentPts} نقطة</td>
+                  <td>${o.productName}</td>
+                  <td>${o.price} نقطة</td>
+                  <td>${statusLabel}</td>
+                  <td>${actionsHtml}</td>
+                </tr>
+              ;
+            }).join("");
+
+        document.getElementById("adminListBody").innerHTML = state.admins.map((a) => 
+          <tr>
+            <td>${a.name}</td>
+            <td>${a.username}</td>
+          </tr>
+        ).join("");
+      }
+    }
+
+    renderAll();
+    initCloud();
+  </script>
+</body>
+</html>
