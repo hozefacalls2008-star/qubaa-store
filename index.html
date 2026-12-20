@@ -862,7 +862,7 @@
             ).join("");
 
         document.getElementById("adminProductsBody").innerHTML = state.products.length === 0
-          ? '<tr><td colspan="3" class="muted">لا توجد منتجات مضافة بعد.</td></tr>'
+          ? `<tr><td colspan="3" class="muted">لا توجد منتجات مضافة بعد.</td></tr>`
           : state.products.map((p) => 
               <tr>
                 <td>${p.name}</td>
