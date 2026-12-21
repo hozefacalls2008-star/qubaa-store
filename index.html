@@ -811,7 +811,7 @@
         grid.innerHTML = state.products.length === 0
           ? `<p class="muted">لا توجد منتجات متاحة حالياً.</p>`
           : state.products.map((p) => 
-              <div class="product-card">
+              `<div class="product-card">`
                 <div>
                   <h3>${p.name}</h3>
                   <span class="price-tag">${p.price} نقطة</span>
