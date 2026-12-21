@@ -809,9 +809,9 @@
 
         const grid = document.getElementById("studentProductsGrid");
         grid.innerHTML = state.products.length === 0
-          ? `<p class="muted">لا توجد منتجات متاحة حالياً.</p>`
+          ? <p class="muted">لا توجد منتجات متاحة حالياً.</p>
           : state.products.map((p) => 
-              `<div class="product-card">`
+              <div class="product-card">
                 <div>
                   <h3>${p.name}</h3>
                   <span class="price-tag">${p.price} نقطة</span>
@@ -820,9 +820,9 @@
                   ${student.points < p.price ? "نقاط غير كافية" : "طلب شراء"}
                 </button>
               </div>
-           `).join("");
+            ).join("");
 
-        const myOrders = state.orders.filter((o) => o.studentId === student.id);  
+        const myOrders = state.orders.filter((o) => o.studentId === student.id);
         document.getElementById("studentOrdersBody").innerHTML = myOrders.length === 0
           ? '<tr><td colspan="3" class="muted">لا توجد طلبات بعد.</td></tr>'
           : myOrders.map((o) => {
@@ -862,7 +862,7 @@
             ).join("");
 
         document.getElementById("adminProductsBody").innerHTML = state.products.length === 0
-          ? `<tr><td colspan="3" class="muted">لا توجد منتجات مضافة بعد.</td></tr>`
+          ? <tr><td colspan="3" class="muted">لا توجد منتجات مضافة بعد.</td></tr>
           : state.products.map((p) => 
               <tr>
                 <td>${p.name}</td>
@@ -885,8 +885,8 @@
                   ? "مرفوض"
                   : "قيد الانتظار";
               const actionsHtml = o.status === "pending"
-                ? <div class="point-controls">
-                     <button class="btn-success" onclick="decideOrder('${o.id}', true)">قبول</button>
+                ? `<div class="point-controls"> 
+                <button class="btn-success" onclick="decideOrder('${o.id}', true)">قبول</button>
                      <button class="btn-danger" onclick="decideOrder('${o.id}', false)">رفض</button>
                    </div>
                 : <span class="muted">تم البت</span>;
@@ -907,7 +907,7 @@
             <td>${a.name}</td>
             <td>${a.username}</td>
           </tr>
-        ).join("");
+        `).join("");
       }
     }
 
