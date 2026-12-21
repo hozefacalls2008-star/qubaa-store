@@ -810,7 +810,7 @@
         const grid = document.getElementById("studentProductsGrid");
         grid.innerHTML = state.products.length === 0
           ? `<p class="muted">لا توجد منتجات متاحة حالياً.</p>`
-          : `state.products.map((p) => 
+          : `state.products.map((p) => `
               <div class="product-card">
                 <div>
                   <h3>${p.name}</h3>
@@ -820,7 +820,7 @@
                   ${student.points < p.price ? "نقاط غير كافية" : "طلب شراء"}
                 </button>
               </div>
-            `).join("");
+           `).join("");
 
         const myOrders = state.orders.filter((o) => o.studentId === student.id);  
         document.getElementById("studentOrdersBody").innerHTML = myOrders.length === 0
